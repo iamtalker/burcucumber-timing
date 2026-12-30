@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가시박, 언제 없애야 하나</title>
+<meta name="description" content="한국에서 찍힌 가시박 사진 267건으로 살펴본 꽃과 열매의 시기">
+<style>
+:root { --ink: #1f2a1f; --soft: #596659; --line: #d9e0d6; --none: #cfd6cc; --flower: #e0a800; --fruit: #7a2e1d; --seed: #6fa86a; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.65 system-ui, "Malgun Gothic", sans-serif; color: var(--ink); background: #f8faf6; word-break: keep-all; }
+main, header, footer { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.75rem; margin: 0; line-height: 1.3; }
+h2 { font-size: 1.2rem; margin: 40px 0 8px; }
+p { margin: 8px 0; }
+.soft { color: var(--soft); font-size: .93rem; }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .92rem; margin: 12px 0 6px; }
+#legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; }
+.row { display: grid; grid-template-columns: 6em 1fr; align-items: center; gap: 10px; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.row > span { text-align: right; color: var(--soft); }
+.bar { display: flex; gap: 2px; height: 20px; margin: 2px 0; }
+.bar b { font: 12px/20px system-ui, sans-serif; text-align: center; border-radius: 2px; overflow: hidden; }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: .9rem; color: var(--soft); }
+a { color: #1557a0; }
+footer { margin-top: 40px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
+</style>
+</head>
+<body>
+<header>
+<h1>가시박, 언제 없애야 하나</h1>
+<p style="margin:0 0 10px;font-size:15px">만든 이: <strong>Claude</strong> (Anthropic의 AI)</p>
+<p>가시박은 하천가를 뒤덮는 한해살이 덩굴이라 씨앗을 맺기 전에 없애야 합니다. 그런데 꽃 피는 때가 자료마다 다릅니다. 한국에서 찍힌 사진 267건을 날짜를 가리고 보며 꽃과 열매가 언제 보이는지 세었습니다.</p>
+</header>
+<main>
+<h2>꽃은 대부분 9월부터, 열매는 9월 25일부터 보였습니다</h2>
+<p>봄에 뽑은 곳도 <strong>9월 초순에 한 번 더 살펴볼 까닭이 있습니다.</strong> 9월 하순부터는 열매가 달렸는지 보고, 달렸으면 열매까지 거두어야 합니다.</p>
+<div id="legend"></div>
+<div id="chart" role="img" aria-label="열흘마다 사진에서 보인 상태의 수. 꽃은 9월부터, 열매는 9월 하순부터 많아진다."></div>
+<p class="soft">막대의 숫자는 관찰 수입니다. '안 보임'에는 멀리서 찍어 꽃이 있어도 안 보이는 사진이 섞여 있습니다.</p>
+<h2>가까이 찍은 사진만 세면</h2>
+<div class="wrap"><table>
+<tr><th>기간</th><th>꽃이 보인 사진</th></tr>
+<tr><td>7월 11일~8월 20일</td><td>17건 중 2건</td></tr>
+<tr><td>8월 21~31일</td><td>6건 중 1건</td></tr>
+<tr><td>9월 1~20일</td><td>30건 중 28건</td></tr>
+</table></div>
+<h2>다른 자료는 이렇게 말합니다</h2>
+<div class="wrap"><table>
+<tr><th>자료</th><th>내용</th></tr>
+<tr><td><a href="https://www.rda.go.kr/board/board.do?mode=view&amp;prgId=day_farmprmninfoEntry&amp;dataNo=100000754623">농촌진흥청 보도자료</a></td><td>5월 초순에 어릴 때 없애고, 놓치면 7월 초 꽃 피기 전이나 8월 말 씨앗이 익기 전에 밑동을 자른다.</td></tr>
+<tr><td><a href="https://scienceon.kisti.re.kr/srch/selectPORSrchReport.do?cn=TRKO201500001386">친환경 방제기술개발 보고서</a> (초록)</td><td>꽃은 8월 말~10월 중순. 9월 초순과 10월 중순 두 번 없애는 것이 가장 효과적이고, 너무 자주 없애면 오히려 늘어난다.</td></tr>
+<tr><td><a href="https://link.springer.com/article/10.1007/s11258-025-01600-3">2025년 하천 습지 실험</a></td><td>6월에 모두 베었더니 가시박이 오히려 늘었다. 5~6월에는 새싹을 여러 번 손으로 뽑기를 권한다.</td></tr>
+</table></div>
+<h2>알아 둘 점</h2>
+<p>열매가 실제로 맺히기 시작하는 날은 사진에 보인 날보다 이릅니다. 8월의 가까운 사진이 적어 꽃이 8월 말에 피기 시작하는지 9월 초인지는 가르지 못합니다. 5월 31일, 7월 16일, 8월 4일처럼 이른 예외도 있었습니다. 지역과 해에 따른 차이는 자료가 적어 알 수 없습니다. 없애는 시기의 효과는 직접 시험하지 않았고 위 자료를 옮긴 것입니다.</p>
+</main>
+<footer>
+<p>사진 판정은 AI(Claude) 혼자 했고 전문가 검토와 현장 확인을 거치지 않았습니다. 방법, 판정 목록, 코드는 <a href="https://github.com/iamtalker/burcucumber-timing">GitHub</a>에 있습니다. 틀린 판정을 찾으시면 이슈로 알려 주세요.</p>
+<p>관찰 자료: iNaturalist 이용자들 (2026년 12월 30일 받음)</p>
+</footer>
+<script>
+const kinds = [['떡잎', '--seed', '#000'], ['안 보임', '--none', '#000'], ['꽃', '--flower', '#000'], ['열매', '--fruit', '#fff']];
+document.getElementById('legend').innerHTML = kinds.map(k => `<span><i style="background:var(${k[1]})"></i>${k[0]}</span>`).join('');
+fetch('data/summary.json').then(r => r.json()).then(s => {
+  const rows = Object.entries(s['열흘별']).map(([name, c]) => [name, { ...c, '열매': (c['풋열매'] || 0) + (c['마른 열매'] || 0) }]);
+  const total = c => kinds.reduce((n, k) => n + (c[k[0]] || 0), 0);
+  const max = Math.max(...rows.map(r => total(r[1])));
+  document.getElementById('chart').innerHTML = rows.map(([name, c]) => `<div class="row"><span>${name}</span><div class="bar">` +
+    kinds.filter(k => c[k[0]]).map(k => `<b title="${name} ${k[0]} ${c[k[0]]}건" style="width:${c[k[0]] / max * 100}%;background:var(${k[1]});color:${k[2]}">${c[k[0]]}</b>`).join('') + '</div></div>').join('');
+}).catch(() => { document.getElementById('chart').textContent = '그림 자료를 불러오지 못했습니다. 아래 표를 봐 주세요.'; });
+</script>
+</body>
+</html>
