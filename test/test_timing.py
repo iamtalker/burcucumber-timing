@@ -12,10 +12,11 @@ class Timing(unittest.TestCase):
     def setUp(self):
         self.rows = analyze.load()
         self.s = analyze.summarize(self.rows)
+        self.jp = analyze.summarize_japan(analyze.load_japan())
 
     def test_summary_is_current(self):
         saved = json.loads((ROOT / 'data/summary.json').read_text(encoding='utf-8'))
-        self.assertEqual(saved, json.loads(json.dumps(self.s)))
+        self.assertEqual(saved, json.loads(json.dumps({**self.s, '일본': self.jp})))
 
     def test_tenday_edges(self):
         self.assertEqual([analyze.tenday('2025-08-' + d) for d in ('10', '11', '20', '21', '31')],
@@ -47,6 +48,30 @@ class Timing(unittest.TestCase):
                 self.assertIn(f"{v['전체']}건 중 {v['꽃']}건", text, name)
             self.assertIn('9월 25일', text)
             self.assertIn('Claude', text)
+
+    def test_japan_numbers_in_text(self):
+        for name in ('index.html', 'README.md'):
+            text = (ROOT / name).read_text(encoding='utf-8')
+            for k in ('8월 21~31일', '9월 1~10일'):
+                w = self.jp['기간'][k]
+                self.assertIn(f"{w['전체']}건 중 {w['꽃']}건", text, name)
+            self.assertIn('9월 18일', text)
+        self.assertEqual(self.jp['첫 열매'], '09-18')
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        for k, w in self.jp['기간'].items():
+            self.assertIn(f"| {k} | {w['꽃']} | {w['봉오리']} | {w['전체']} |", readme)
+
+    def test_japan_jump_does_not_hang_on_one_year(self):
+        rows = analyze.load_japan()
+        for part in ([r for r in rows if r['날짜'][:4] == '2026'], [r for r in rows if r['날짜'][:4] != '2026']):
+            w = analyze.summarize_japan(part)['기간']
+            self.assertLess(w['8월 21~31일']['꽃'] / w['8월 21~31일']['전체'], 0.3)
+            self.assertGreater(w['9월 1~10일']['꽃'] / w['9월 1~10일']['전체'], 0.7)
+
+    def test_japan_file(self):
+        rows = analyze.load_japan()
+        self.assertEqual(list(rows[0]), ['관찰번호', '날짜', '위도', '관찰자번호', '판정', '거리'])
+        self.assertEqual(len({(r['관찰자번호'], r['날짜']) for r in rows}), len(rows))
 
 
 if __name__ == '__main__':
